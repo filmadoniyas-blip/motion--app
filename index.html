@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ስክሪፕት ወደ motion</title>
+<title>Adoni Caption</title><meta name="theme-color" content="#0b0b14">
 <meta name="claude:search" content="Turn a written script into a green glowing motion graphics video. Type the script, watch the animated scenes, and screen record them. Script to motion design maker in Amharic.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -16,20 +16,35 @@ textarea{width:100%;box-sizing:border-box;min-height:150px;margin:10px 0;padding
 button,label{font:inherit;display:inline-block;margin:0 6px 8px 0;padding:10px 16px;border:0;border-radius:8px;background:#12b877;color:#00150c;cursor:pointer}
 label input{display:none}
 button:disabled{opacity:.5}
+
+:root,:root[data-theme]{--bg:#0b0b14;--fg:#f2f2ff;--box:#161625;color-scheme:dark}
+header{font:800 24px sans-serif;text-align:center;padding:6px 0 12px;background:linear-gradient(90deg,#ffd000,#ff4d8d,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+canvas{margin:auto;box-shadow:0 0 30px #8b5cf655}
+.card{background:var(--box);border-radius:16px;padding:12px;margin-top:12px}.card h3{margin:0 0 8px;font-size:15px;color:#ffd000}
+button,label{background:#2a2a44;color:#fff;border-radius:12px}.main{background:linear-gradient(90deg,#ff4d8d,#8b5cf6)}
+select{font:inherit;padding:10px;border-radius:12px;background:#2a2a44;color:#fff;border:0;margin:0 6px 8px 0}
+textarea{border-color:#8b5cf6}input[type=range]{width:100%;accent-color:#ff4d8d}[hidden]{display:none!important}
+#splash{position:fixed;inset:0;z-index:20;background:#0b0b14;display:grid;place-content:center;text-align:center;animation:out .5s 2s forwards}
+#splash b{font:800 44px sans-serif;color:#fff;animation:pop .8s cubic-bezier(.2,1.8,.4,1) both}#splash i{height:6px;background:linear-gradient(90deg,#ffd000,#ff4d8d,#8b5cf6);border-radius:3px;animation:bar 1.6s .3s both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes bar{from{width:0}to{width:100%}}@keyframes out{to{opacity:0;visibility:hidden}}
 </style>
-<main>
+<div id="splash"><b>🎬 Adoni Caption</b><i></i></div>
+<main><header>🎬 Adoni Caption</header>
 <canvas id="c" width="1280" height="720"></canvas>
-<textarea id="s" aria-label="ስክሪፕት">መረጃ በራሱ ይገባል።
+<div class="card"><h3>1. ቅርጽ እና Style</h3><button id="vt">📱 Vertical (TikTok)</button><select id="sty" aria-label="Style"><option value="horm">Alex Hormozi ዓይነት</option><option value="iman">Iman Gadzhi ዓይነት</option><option value="devin">Devin Jatho ዓይነት</option><option value="ali">Ali Abdaal ዓይነት</option><option value="magn">MagnatesMedia ዓይነት</option><option value="green">አረንጓዴ ሚያበራ</option><option value="flat">Flat &amp; Minimalist</option><option value="retro">Retro / Vintage</option><option value="abs">Abstract / Procedural</option><option value="brut">Brutalist / Experimental</option></select></div>
+<div class="card"><h3>2. ጽሑፍ / ስክሪፕት</h3><textarea id="s" aria-label="ስክሪፕት">መረጃ በራሱ ይገባል።
 ምን? ለምን? ማን?
 ሁሉም ግቦችህ በአንድ ገጽ ላይ።
 ቡድንህ ይወያያል።
 ስራው ተጠናቀቀ!
-AI የወደፊቱ ሞዴል።</textarea>
-<button id="go">Motion ስራ</button><button id="free">ፍሪ Motion (ያለ AI)</button><select aria-label="Style" id="sty" style="font:inherit;padding:9px;margin:0 6px 8px 0"><option value="horm">Alex Hormozi ዓይነት</option><option value="iman">Iman Gadzhi ዓይነት</option><option value="devin">Devin Jatho ዓይነት</option><option value="ali">Ali Abdaal ዓይነት</option><option value="magn">MagnatesMedia ዓይነት</option><option value="green">አረንጓዴ ሚያበራ</option><option value="flat">Flat &amp; Minimalist</option><option value="retro">Retro / Vintage</option><option value="abs">Abstract / Procedural</option><option value="brut">Brutalist / Experimental</option></select><button id="brain">🧠 የስልክ AI Motion</button><button id="re">ድገም</button><button id="fs">ሙሉ ስክሪን</button>
-<p id="m">ስክሪፕትህን ጻፍና "Motion ስራ" ንካ። በሙሉ ስክሪን ላይ ለመውጣት ቪዲዮውን ንካ።</p>
-<div><button id="vt">📱 Vertical (TikTok)</button><label>🎞 ቪዲዮ አስገባ<input id="vf" type="file" accept="video/*"></label><select id="lg" aria-label="ቋንቋ" style="font:inherit;padding:9px"><option value="amharic">አማርኛ</option><option value="english">English</option></select> <button id="auto">🎙 Caption በራሱ ጻፍ</button><button id="man">✍️ ከሳጥኑ Caption</button><button id="rec">⏺ ቅዳ እና Save</button><button id="novid">ቪዲዮ አውጣ</button></div>
-<p id="m2">ቪዲዮ አስገባ፣ ከዚያ caption በራሱ አጽፍ ወይም ሳጥኑ ውስጥ ጽፈህ "ከሳጥኑ Caption" ንካ።</p>
-<div id="pics"></div>
+AI የወደፊቱ ሞዴል።</textarea></div>
+<div class="card"><h3>3. Caption</h3><label>🎞 ቪዲዮ አስገባ<input id="vf" type="file" accept="video/*"></label><button id="man" class="main">✍️ ከሳጥኑ Caption</button><button id="tap">👆 በመንካት አስተካክል</button><br><select id="lg" aria-label="ቋንቋ"><option value="amharic">አማርኛ</option><option value="english">English</option></select><button id="auto">🎙 በራሱ ጻፍ</button>
+<div>⏱ ጊዜ፦ <b id="ov">0.0s</b><br><button id="early">⏪ ቶሎ ይምጣ</button><button id="late">ዘግይቶ ይምጣ ⏩</button></div>
+<div>መጠን<input id="sz" type="range" min="0.6" max="1.6" step="0.05" value="1" aria-label="መጠን"></div><div>ከፍታ<input id="py" type="range" min="0.15" max="0.92" step="0.01" value="0.75" aria-label="ከፍታ"></div>
+<select id="nw" aria-label="የቃላት ብዛት"><option value="0">ቃላት፦ እንደ style</option><option value="1">1 ቃል</option><option value="3">3 ቃላት</option><option value="5">5 ቃላት</option></select><button id="novid">ቪዲዮ አውጣ</button>
+<p id="m2">ቪዲዮ አስገባ፣ ከዚያ ጽሑፉን ጽፈህ "ከሳጥኑ Caption" ንካ።</p></div>
+<div class="card"><h3>4. Motion</h3><button id="free" class="main">✨ ፍሪ Motion</button><button id="brain">🧠 የስልክ AI</button><button id="go" hidden>Motion ስራ</button><button id="re">ድገም</button><p id="m">ስክሪፕት ጽፈህ "ፍሪ Motion" ንካ።</p><div id="pics"></div></div>
+<div class="card"><button id="rec" class="main">⏺ ቅዳ እና Save</button><button id="fs">⛶ ሙሉ ስክሪን</button></div>
 </main>
 <script>
 const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d');
@@ -152,13 +167,30 @@ $('go').disabled=false};
 let vert=false,vid=null,caps=[],ac=null,out=null,file=null,recorder=null;
 const say=t=>$('m2').textContent=t;
 $('vt').onclick=()=>{vert=!vert;c.width=vert?720:1280;c.height=vert?1280:720;c.style.aspectRatio=vert?'9/16':'16/9';c.style.maxHeight=vert?'75vh':'';c.style.objectFit='contain';$('vt').textContent=vert?'🖥 Horizontal (YouTube)':'📱 Vertical (TikTok)'};
+let off=0,size_=1,posY=.75,nw=0;
+const CS={horm:{n:1,s:110,c:'#fff',h:'#ffe600',line:1,pop:1,up:1},iman:{n:4,s:52,c:'#f5efe2',h:'#e8c77b',fade:1},devin:{n:3,s:64,c:'#fff',h:'#8fc0ff',glow:'#2f7bff',rise:1},ali:{n:5,s:50,c:'#1d2733',h:'#e07a2f',box:'#ffffffee'},magn:{n:4,s:54,c:'#fff',h:'#fff',mark:'#c8102e',box:'#000000cc'},green:{n:3,s:64,c:'#fff',h:'#3dffb0',glow:'#19e693',pop:1},flat:{n:3,s:58,c:'#fff',h:'#fff',mark:'#ff7a59'},retro:{n:3,s:62,c:'#fff1d0',h:'#ffd166',shadow:'#7a2e1d'},abs:{n:2,s:76,c:'#fff',h:'#5ef2ff',glow:'#7b4dff',wave:1},brut:{n:2,s:82,c:'#000',h:'#ff2d00',box:'#ffee00',up:1}};
 function showVideo(){const W=c.width,H=c.height,w=vid.videoWidth||W,hh=vid.videoHeight||H,k=Math.min(W/w,H/hh);x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(vid,(W-w*k)/2,(H-hh*k)/2,w*k,hh*k);
-const t=vid.currentTime,cp=caps.find(q=>t>=q.a&&t<q.b);if(!cp)return;const ws=cp.t.split(/\s+/),now=Math.min(ws.length-1,Math.floor((t-cp.a)/(cp.b-cp.a)*ws.length)),g=Math.floor(now/3)*3,part=ws.slice(g,g+3);
-let size=vert?64:58;x.font=`800 ${size}px 'Noto Sans Ethiopic',sans-serif`;let tw=x.measureText(part.join(' ')).width;if(tw>W*.9){size*=W*.9/tw;x.font=`800 ${size}px 'Noto Sans Ethiopic',sans-serif`;tw=x.measureText(part.join(' ')).width}
-let X=(W-tw)/2;const Y=H*(vert?.72:.84);x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';x.lineWidth=size/6;x.strokeStyle='#000';part.forEach((v,i)=>{x.strokeText(v,X,Y);x.fillStyle=g+i==now?'#ffe600':'#fff';x.fillText(v,X,Y);X+=x.measureText(v+' ').width})}
-$('vf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;file=f;caps=[];const v=document.createElement('video');v.playsInline=true;v.src=URL.createObjectURL(f);v.onloadeddata=()=>{vid=v;out=null;v.play().catch(()=>{});say('ቪዲዮው ገብቷል። ለማጫወት ቪዲዮውን ንካ።')};v.onerror=()=>say('ይህ ቪዲዮ አልተከፈተም። MP4 ሞክር።')};
+const t=vid.currentTime-off,cp=caps.find(q=>t>=q.a&&t<q.b);if(!cp)return;const S=CS[style],ws=(S.up?cp.t.toUpperCase():cp.t).split(/\s+/),N=nw||S.n,now=Math.min(ws.length-1,Math.floor((t-cp.a)/(cp.b-cp.a)*ws.length)),g=Math.floor(now/N)*N,part=ws.slice(g,g+N),age=t-cp.a-g*(cp.b-cp.a)/ws.length;
+let size=S.s*size_;const font=()=>x.font=`800 ${size}px 'Noto Sans Ethiopic',sans-serif`;font();let tw=x.measureText(part.join(' ')).width;if(tw>W*.86){size*=W*.86/tw;font();tw=x.measureText(part.join(' ')).width}
+x.save();x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';x.translate(W/2,H*posY);
+if(S.pop){const z=1+.3*(1-ease(age*8));x.scale(z,z)}if(S.fade)x.globalAlpha=ease(age*4);if(S.rise)x.translate(0,40*(1-ease(age*6)));
+if(S.box){x.fillStyle=S.box;x.beginPath();x.roundRect(-tw/2-24,-size*.8,tw+48,size*1.6,style=='brut'?0:20);x.fill()}
+let X=-tw/2;part.forEach((v,i)=>{const on=g+i==now,vw=x.measureText(v).width,Y=S.wave&&on?-12:0;
+if(S.mark&&on){x.fillStyle=S.mark;x.fillRect(X-8,-size*.65,vw+16,size*1.3)}
+if(S.line){x.lineWidth=size/6;x.strokeStyle='#000';x.strokeText(v,X,Y)}
+if(S.shadow){x.fillStyle=S.shadow;x.fillText(v,X+6,Y+6)}
+x.shadowColor=S.glow||'#000a';x.shadowBlur=S.box?0:S.glow?24:8;x.fillStyle=on?S.h:S.c;x.fillText(v,X,Y);x.shadowBlur=0;X+=x.measureText(v+' ').width});x.restore()}
+const shift=d=>{off=Math.round((off+d)*10)/10;$('ov').textContent=(off>0?'+':'')+off.toFixed(1)+'s'};
+$('early').onclick=()=>shift(-.2);$('late').onclick=()=>shift(.2);
+$('sz').oninput=e=>size_=+e.target.value;$('py').oninput=e=>posY=+e.target.value;$('nw').onchange=e=>nw=+e.target.value;
+let tapping=null;
+$('tap').onclick=()=>{if(!vid){say('መጀመሪያ ቪዲዮ አስገባ።');return}const b=$('tap');
+if(!tapping){const L=$('s').value.split(/\n/).map(v=>v.trim()).filter(Boolean);if(!L.length){say('ሳጥኑ ባዶ ነው።');return}tapping={L,i:0};caps=[];shift(-off);vid.onended=null;vid.currentTime=0;vid.play();b.textContent='👆 አሁን፦ '+L[0];say('እያንዳንዱ መስመር ሲነገር ሲጀምር button-ኑን ንካ።');return}
+const T=vid.currentTime,i=tapping.i++;if(i>0)caps[i-1].b=T;caps.push({t:tapping.L[i],a:T,b:vid.duration});
+if(tapping.i>=tapping.L.length){tapping=null;b.textContent='👆 በመንካት አስተካክል';say('ተስተካክሏል። ቪዲዮውን ከመጀመሪያ አጫውተህ እይ።')}else b.textContent='👆 ቀጣይ፦ '+tapping.L[tapping.i]};
+$('vf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;file=f;caps=[];tapping=null;shift(-off);$('tap').textContent='👆 በመንካት አስተካክል';const v=document.createElement('video');v.playsInline=true;v.src=URL.createObjectURL(f);v.onloadeddata=()=>{vid=v;out=null;v.play().catch(()=>{});say('ቪዲዮው ገብቷል። ለማጫወት ቪዲዮውን ንካ።')};v.onerror=()=>say('ይህ ቪዲዮ አልተከፈተም። MP4 ሞክር።')};
 c.addEventListener('click',()=>{if(vid&&!recorder)vid.paused?vid.play():vid.pause()});
-$('novid').onclick=()=>{if(vid)vid.pause();vid=null;caps=[];start=performance.now()};
+$('novid').onclick=()=>{tapping=null;$('tap').textContent='👆 በመንካት አስተካክል';if(vid)vid.pause();vid=null;caps=[];start=performance.now()};
 $('man').onclick=()=>{if(!vid){say('መጀመሪያ ቪዲዮ አስገባ።');return}const L=$('s').value.split(/\n/).map(v=>v.trim()).filter(Boolean),n=L.map(v=>v.split(/\s+/).length),total=n.reduce((a,b)=>a+b,0);if(!total){say('ሳጥኑ ባዶ ነው።');return}let a=0;caps=L.map((t,i)=>{const b=a+vid.duration*n[i]/total,q={t,a,b};a=b;return q});vid.currentTime=0;vid.play();say('Caption ገብቷል።')};
 let asr=null;
 $('auto').onclick=async()=>{if(!vid){say('መጀመሪያ ቪዲዮ አስገባ።');return}const b=$('auto');b.disabled=true;
