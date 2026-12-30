@@ -27,10 +27,11 @@ textarea{border-color:#8b5cf6}input[type=range]{width:100%;accent-color:#ff4d8d}
 #splash{position:fixed;inset:0;z-index:20;background:#0b0b14;display:grid;place-content:center;text-align:center;animation:out .5s 2s forwards}
 #splash b{font:800 44px sans-serif;color:#fff;animation:pop .8s cubic-bezier(.2,1.8,.4,1) both}#splash i{height:6px;background:linear-gradient(90deg,#ffd000,#ff4d8d,#8b5cf6);border-radius:3px;animation:bar 1.6s .3s both}
 @keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes bar{from{width:0}to{width:100%}}@keyframes out{to{opacity:0;visibility:hidden}}
+#stick{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg)}#stick canvas{max-height:38vh;object-fit:contain}.ln{border:1px solid #3a3a5c;border-radius:12px;padding:8px;margin:8px 0}.ln.on{border-color:#ffd000;background:#2a2440}.ln input{width:100%;box-sizing:border-box;font:inherit;background:#0b0b14;color:#fff;border:0;border-radius:8px;padding:8px;margin-bottom:6px}.ln button{padding:8px 10px}
 </style>
 <div id="splash"><b>🎬 Adoni Caption</b><i></i></div>
 <main><header>🎬 Adoni Caption</header>
-<canvas id="c" width="1280" height="720"></canvas>
+<div id="stick"><canvas id="c" width="1280" height="720"></canvas></div>
 <div class="card"><h3>1. ቅርጽ እና Style</h3><button id="vt">📱 Vertical (TikTok)</button><select id="sty" aria-label="Style"><option value="horm">Alex Hormozi ዓይነት</option><option value="iman">Iman Gadzhi ዓይነት</option><option value="devin">Devin Jatho ዓይነት</option><option value="ali">Ali Abdaal ዓይነት</option><option value="magn">MagnatesMedia ዓይነት</option><option value="green">አረንጓዴ ሚያበራ</option><option value="flat">Flat &amp; Minimalist</option><option value="retro">Retro / Vintage</option><option value="abs">Abstract / Procedural</option><option value="brut">Brutalist / Experimental</option></select></div>
 <div class="card"><h3>2. ጽሑፍ / ስክሪፕት</h3><textarea id="s" aria-label="ስክሪፕት">መረጃ በራሱ ይገባል።
 ምን? ለምን? ማን?
@@ -38,11 +39,11 @@ textarea{border-color:#8b5cf6}input[type=range]{width:100%;accent-color:#ff4d8d}
 ቡድንህ ይወያያል።
 ስራው ተጠናቀቀ!
 AI የወደፊቱ ሞዴል።</textarea></div>
-<div class="card"><h3>3. Caption</h3><label>🎞 ቪዲዮ አስገባ<input id="vf" type="file" accept="video/*"></label><button id="man" class="main">✍️ ከሳጥኑ Caption</button><button id="tap">👆 በመንካት አስተካክል</button><br><select id="lg" aria-label="ቋንቋ"><option value="amharic">አማርኛ</option><option value="english">English</option></select><button id="auto">🎙 በራሱ ጻፍ</button>
+<div class="card"><h3>3. Caption</h3><label>🎞 ቪዲዮ አስገባ<input id="vf" type="file" accept="video/*"></label><div id="bar" hidden><button id="pp">⏯</button><select id="sp" aria-label="ፍጥነት"><option value="1">ፍጥነት 1x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option></select> <b id="tm">0.0</b><input id="sk" type="range" min="0" max="1000" value="0" aria-label="ቪዲዮ ቦታ"></div><button id="snd" class="main">🪄 ድምፅ ሰምቶ አስቀምጥ</button><button id="man">✍️ ከሳጥኑ Caption</button><button id="tap">👆 በመንካት አስተካክል</button><br><select id="lg" aria-label="ቋንቋ"><option value="amharic">አማርኛ</option><option value="english">English</option></select><button id="auto">🎙 በራሱ ጻፍ</button>
 <div>⏱ ጊዜ፦ <b id="ov">0.0s</b><br><button id="early">⏪ ቶሎ ይምጣ</button><button id="late">ዘግይቶ ይምጣ ⏩</button></div>
 <div>መጠን<input id="sz" type="range" min="0.6" max="1.6" step="0.05" value="1" aria-label="መጠን"></div><div>ከፍታ<input id="py" type="range" min="0.15" max="0.92" step="0.01" value="0.75" aria-label="ከፍታ"></div>
 <select id="nw" aria-label="የቃላት ብዛት"><option value="0">ቃላት፦ እንደ style</option><option value="1">1 ቃል</option><option value="3">3 ቃላት</option><option value="5">5 ቃላት</option></select><button id="novid">ቪዲዮ አውጣ</button>
-<p id="m2">ቪዲዮ አስገባ፣ ከዚያ ጽሑፉን ጽፈህ "ከሳጥኑ Caption" ንካ።</p></div>
+<div id="ed"></div><p id="m2">ቪዲዮ አስገባ፣ ከዚያ ጽሑፉን ጽፈህ "ከሳጥኑ Caption" ንካ።</p></div>
 <div class="card"><h3>4. Motion</h3><button id="free" class="main">✨ ፍሪ Motion</button><button id="brain">🧠 የስልክ AI</button><button id="go" hidden>Motion ስራ</button><button id="re">ድገም</button><p id="m">ስክሪፕት ጽፈህ "ፍሪ Motion" ንካ።</p><div id="pics"></div></div>
 <div class="card"><button id="rec" class="main">⏺ ቅዳ እና Save</button><button id="fs">⛶ ሙሉ ስክሪን</button></div>
 </main>
@@ -217,4 +218,23 @@ const total=scenes.reduce((n,s)=>n+dur(s),0);
 if(v){v.pause();v.currentTime=0;v.onended=()=>recorder&&recorder.stop();v.play()}else{start=performance.now();const mine=recorder;setTimeout(()=>{if(mine.state=='recording')mine.stop()},total*1000)}
 recorder.start(1000);$('rec').textContent='⏹ አቁም';say('እየቀዳ ነው፣ ገጹን አትዝጋ…')}
 catch(e){recorder=null;say('ይህ ስልክ መቅዳት አልቻለም፤ screen record ተጠቀም።')}};
+
+const fmt=v=>v.toFixed(1);
+$('pp').onclick=()=>{if(vid)vid.paused?vid.play():vid.pause()};
+$('sp').onchange=e=>{if(vid)vid.playbackRate=+e.target.value};
+$('sk').oninput=e=>{if(vid)vid.currentTime=vid.duration*e.target.value/1000};
+$('snd').onclick=async()=>{if(!vid){say('መጀመሪያ ቪዲዮ አስገባ።');return}const L=$('s').value.split(/\n/).map(v=>v.trim()).filter(Boolean);if(!L.length){say('ሳጥኑ ባዶ ነው።');return}
+try{say('ድምፁን እየሰማ ነው…');const A=new AudioContext,buf=await A.decodeAudioData(await file.arrayBuffer()),d=buf.getChannelData(0),step=Math.floor(buf.sampleRate*.05),E=[];A.close();
+for(let i=0;i+step<=d.length;i+=step){let q=0;for(let j=0;j<step;j++)q+=d[i+j]**2;E.push(Math.sqrt(q/step))}
+const so=[...E].sort((a,b)=>a-b),lo=so[Math.floor(so.length*.1)],hi=so[Math.floor(so.length*.95)],th=lo+(hi-lo)*.15,talk=[];E.forEach((v,i)=>{if(v>th)talk.push(i*.05)});if(!talk.length)throw new Error('ንግግር አልተገኘም');
+const n=L.map(v=>v.length),total=n.reduce((a,b)=>a+b,0),gaps=talk.map((v,i)=>i&&v-talk[i-1]>.3?i:0).filter(Boolean),cut=[0];let acc=0;
+for(let i=0;i<L.length-1;i++){acc+=n[i];let k=Math.round(acc/total*talk.length);const near=gaps.filter(q=>q>cut[i]&&Math.abs(q-k)<=30).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k))[0];cut.push(Math.min(talk.length-1,Math.max(cut[i]+1,near??k)))}
+cut.push(talk.length);caps=L.map((t,i)=>{const a=talk[Math.min(cut[i],talk.length-1)],z=talk[Math.max(0,cut[i+1]-1)]+.05;return{t,a,b:Math.max(z,a+.3)}});
+shift(-off);vid.currentTime=0;vid.play();say('ተቀምጧል። የማይገጥመውን መስመር ከታች አስተካክል።')}catch(e){say('አልተሳካም፦ '+String(e.message||e).slice(0,60))}};
+function startAt(i,v){const q=caps[i];v=Math.max(0,Math.min(vid.duration-.2,v));if(i>0){const p=caps[i-1];if(p.b>v||Math.abs(p.b-q.a)<.3)p.b=Math.max(p.a+.1,v)}q.a=v;if(q.b<v+.3)q.b=v+1}
+let sig=null,len=0;
+function editor(){const ed=$('ed');ed.textContent='';caps.forEach((q,i)=>{const d=document.createElement('div');d.className='ln';const inp=document.createElement('input');inp.value=q.t;inp.oninput=()=>q.t=inp.value;const tm=document.createElement('small');const upd=()=>tm.textContent=` ${fmt(q.a)}s → ${fmt(q.b)}s`;
+const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f();upd()};d.appendChild(b)};d.appendChild(inp);
+btn('▶',()=>{vid.currentTime=q.a+off+.01;vid.play()});btn('📍 እዚህ',()=>startAt(i,vid.currentTime-off));btn('−',()=>startAt(i,q.a-.2));btn('+',()=>startAt(i,q.a+.2));btn('🗑',()=>{caps.splice(i,1);editor()});upd();d.appendChild(tm);ed.appendChild(d)});sig=caps;len=caps.length}
+setInterval(()=>{$('bar').hidden=!vid;if(caps!==sig||caps.length!==len)editor();if(!vid)return;$('tm').textContent=fmt(vid.currentTime)+' / '+fmt(vid.duration||0)+'s';$('sk').value=vid.currentTime/vid.duration*1000||0;[...$('ed').children].forEach((d,i)=>{const q=caps[i],t=vid.currentTime-off;d.classList.toggle('on',!!q&&t>=q.a&&t<q.b)})},200);
 </script>
