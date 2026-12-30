@@ -169,8 +169,8 @@ const say=t=>$('m2').textContent=t;
 $('vt').onclick=()=>{vert=!vert;c.width=vert?720:1280;c.height=vert?1280:720;c.style.aspectRatio=vert?'9/16':'16/9';c.style.maxHeight=vert?'75vh':'';c.style.objectFit='contain';$('vt').textContent=vert?'🖥 Horizontal (YouTube)':'📱 Vertical (TikTok)'};
 let off=0,size_=1,posY=.75,nw=0;
 const CS={horm:{n:1,s:110,c:'#fff',h:'#ffe600',line:1,pop:1,up:1},iman:{n:4,s:52,c:'#f5efe2',h:'#e8c77b',fade:1},devin:{n:3,s:64,c:'#fff',h:'#8fc0ff',glow:'#2f7bff',rise:1},ali:{n:5,s:50,c:'#1d2733',h:'#e07a2f',box:'#ffffffee'},magn:{n:4,s:54,c:'#fff',h:'#fff',mark:'#c8102e',box:'#000000cc'},green:{n:3,s:64,c:'#fff',h:'#3dffb0',glow:'#19e693',pop:1},flat:{n:3,s:58,c:'#fff',h:'#fff',mark:'#ff7a59'},retro:{n:3,s:62,c:'#fff1d0',h:'#ffd166',shadow:'#7a2e1d'},abs:{n:2,s:76,c:'#fff',h:'#5ef2ff',glow:'#7b4dff',wave:1},brut:{n:2,s:82,c:'#000',h:'#ff2d00',box:'#ffee00',up:1}};
-function showVideo(){const W=c.width,H=c.height,w=vid.videoWidth||W,hh=vid.videoHeight||H,k=Math.min(W/w,H/hh);x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(vid,(W-w*k)/2,(H-hh*k)/2,w*k,hh*k);
-const t=vid.currentTime-off,cp=caps.find(q=>t>=q.a&&t<q.b);if(!cp)return;const S=CS[style],ws=(S.up?cp.t.toUpperCase():cp.t).split(/\s+/),N=nw||S.n,now=Math.min(ws.length-1,Math.floor((t-cp.a)/(cp.b-cp.a)*ws.length)),g=Math.floor(now/N)*N,part=ws.slice(g,g+N),age=t-cp.a-g*(cp.b-cp.a)/ws.length;
+function showVideo(paint,vw_,vh_,T){const W=c.width,H=c.height,w=vw_||vid.videoWidth||W,hh=vh_||vid.videoHeight||H,k=Math.min(W/w,H/hh);x.fillStyle='#000';x.fillRect(0,0,W,H);if(paint)paint((W-w*k)/2,(H-hh*k)/2,w*k,hh*k);else x.drawImage(vid,(W-w*k)/2,(H-hh*k)/2,w*k,hh*k);
+const t=(T??vid.currentTime)-off,cp=caps.find(q=>t>=q.a&&t<q.b);if(!cp)return;const S=CS[style],ws=(S.up?cp.t.toUpperCase():cp.t).split(/\s+/),N=nw||S.n,now=Math.min(ws.length-1,Math.floor((t-cp.a)/(cp.b-cp.a)*ws.length)),g=Math.floor(now/N)*N,part=ws.slice(g,g+N),age=t-cp.a-g*(cp.b-cp.a)/ws.length;
 let size=S.s*size_;const font=()=>x.font=`800 ${size}px 'Noto Sans Ethiopic',sans-serif`;font();let tw=x.measureText(part.join(' ')).width;if(tw>W*.86){size*=W*.86/tw;font();tw=x.measureText(part.join(' ')).width}
 x.save();x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';x.translate(W/2,H*posY);
 if(S.pop){const z=1+.3*(1-ease(age*8));x.scale(z,z)}if(S.fade)x.globalAlpha=ease(age*4);if(S.rise)x.translate(0,40*(1-ease(age*6)));
@@ -200,11 +200,19 @@ say('እያዳመጠ ነው፣ ጠብቅ…');const res=await asr(pcm,{language:
 caps=(res.chunks||[]).filter(q=>q.text.trim()).map(q=>({t:q.text.trim(),a:q.timestamp[0],b:q.timestamp[1]??vid.duration}));
 $('s').value=caps.map(q=>q.t).join('\n');vid.currentTime=0;vid.play();say(caps.length?'ተጽፏል። ስህተቱን ሳጥኑ ውስጥ አስተካክለህ "ከሳጥኑ Caption" ንካ።':'ምንም ንግግር አልተገኘም።')}
 catch(e){say('አልተሳካም፦ '+String(e.message||e).slice(0,90))}b.disabled=false};
-$('rec').onclick=()=>{if(recorder){recorder.stop();return}
-try{const stream=c.captureStream(30);if(vid){if(!ac)ac=new AudioContext;ac.resume();if(!out){const src=ac.createMediaElementSource(vid);out=ac.createMediaStreamDestination();src.connect(out);src.connect(ac.destination)}out.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
-const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),parts=[],v=vid;recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6});
+function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='adoni.'+ext;a.click()}
+async function fast(){const M=await import('https://cdn.jsdelivr.net/npm/mediabunny@1.25.0/+esm');
+const input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(file)}),output=new M.Output({format:new M.Mp4OutputFormat(),target:new M.BufferTarget()}),copy=document.createElement('canvas');copy.width=c.width;copy.height=c.height;const k=copy.getContext('2d');
+const conv=await M.Conversion.init({input,output,video:{codec:'avc',bitrate:M.QUALITY_HIGH,forceTranscode:true,processedWidth:c.width,processedHeight:c.height,process:v=>{x.reset();showVideo((a,b,w,hh)=>v.draw(x,a,b,w,hh),v.displayWidth,v.displayHeight,v.timestamp);k.drawImage(c,0,0);return copy}},audio:{codec:'aac'}});
+if(conv.discardedTracks.length)throw new Error('track');
+conv.onProgress=q=>say(`ቪዲዮው እየተዘጋጀ ነው ${Math.round(q*100)}%`);await conv.execute();save(new Blob([output.target.buffer],{type:'video/mp4'}),'mp4')}
+let busy=false;
+$('rec').onclick=async()=>{if(busy)return;if(recorder){recorder.stop();return}
+if(vid){busy=true;vid.pause();say('እያዘጋጀ ነው…');try{await fast();say('Downloads ውስጥ ተቀምጧል።');busy=false;return}catch(e){busy=false;say('ፈጣኑ መንገድ አልሰራም፤ በማጫወት ይቀዳል…')}}
+try{const stream=c.captureStream(30);if(vid){if(!ac)ac=new AudioContext;await ac.resume();vid.muted=false;vid.volume=1;if(!out){const src=ac.createMediaElementSource(vid);out=ac.createMediaStreamDestination();src.connect(out);src.connect(ac.destination)}out.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
+const type=['video/mp4;codecs=avc1.64002a,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),parts=[],v=vid;recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6});
 recorder.ondataavailable=e=>parts.push(e.data);
-recorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download='motion.'+(type.includes('mp4')?'mp4':'webm');a.click();recorder=null;$('rec').textContent='⏺ ቅዳ እና Save';if(v)v.onended=null;say('Downloads ውስጥ ተቀምጧል።')};
+recorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download='adoni.'+(type.includes('mp4')?'mp4':'webm');a.click();recorder=null;$('rec').textContent='⏺ ቅዳ እና Save';if(v)v.onended=null;say('Downloads ውስጥ ተቀምጧል።')};
 const total=scenes.reduce((n,s)=>n+dur(s),0);
 if(v){v.pause();v.currentTime=0;v.onended=()=>recorder&&recorder.stop();v.play()}else{start=performance.now();const mine=recorder;setTimeout(()=>{if(mine.state=='recording')mine.stop()},total*1000)}
 recorder.start(1000);$('rec').textContent='⏹ አቁም';say('እየቀዳ ነው፣ ገጹን አትዝጋ…')}
